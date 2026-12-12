@@ -76,7 +76,7 @@ main { padding: 0 1.25rem; }
   border: 1px solid var(--line);
   border-radius: 0.5rem;
 }
-.contact input:invalid, .contact textarea:invalid { border-color: #d1242f; }
+.contact input:user-invalid, .contact textarea:user-invalid { border-color: #d1242f; }
 #form-status { min-height: 1.5rem; margin: 0.5rem 0 0; color: var(--muted); }
 
 .site-footer {
