@@ -7,41 +7,86 @@
   <meta name="description" content="صيانة وتركيب التكييفات في القاهرة والجيزة: زيارة في نفس اليوم، سعر معروف قبل الشغل، وضمان 90 يومًا.">
   <link rel="stylesheet" href="../styles.css">
   <style>
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 2.5rem; }
+    .site-header .wrap { padding-inline: 2.5rem; }
+    main.wrap { padding-bottom: 3rem; }
+
+    .hero { max-width: none; display: grid; grid-template-columns: 1.3fr .85fr; gap: 2.5rem; align-items: center; padding: 3.5rem 0 2.5rem; }
+    .hero-copy { max-width: 34rem; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; }
     .hero-note { color: var(--muted); font-size: .95rem; }
-    .strip { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: .9rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+
+    .hero-card { border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem 1.4rem; background: #f8fafc; }
+    .hero-card .eyebrow { font-size: .85rem; color: var(--muted); }
+    .hero-card .price { font-size: 2rem; font-weight: 700; margin: .2rem 0 .5rem; }
+    .hero-card .price span { font-size: 1rem; font-weight: 400; }
+    .hero-card ul { margin: 0; padding-inline-start: 1.1rem; color: var(--muted); font-size: .92rem; }
+    .hero-card .button { display: block; text-align: center; margin-top: 1rem; }
+
+    .strip { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; padding: .9rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
     .strip b { color: var(--ink); }
+
+    .features { padding: 2.25rem 0; }
+    .features article { padding: 0; }
+    .features h2 { font-size: 1.1rem; }
+
     .pricing { padding: 2rem 0; border-top: 1px solid var(--line); }
-    .pricing h2, .contact h2 { font-size: 1.3rem; margin: 0 0 1rem; }
-    .price-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; max-width: 44rem; }
-    .price-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .6rem; }
-    .price-list .what { font-weight: 600; }
-    .price-list .detail { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; }
-    .price-list .amount { white-space: nowrap; font-weight: 700; }
-    @media (min-width: 48rem) {
-      .features article { padding-inline-end: 1rem; }
+    .section-title { font-size: 1.35rem; margin: 0 0 1.25rem; }
+    .price-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
+    .price-grid li { border: 1px solid var(--line); border-radius: .8rem; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .35rem; }
+    .price-grid .what { font-weight: 600; }
+    .price-grid .detail { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .price-grid .amount { margin-top: auto; font-weight: 700; font-size: 1.15rem; }
+
+    .contact { padding: 2rem 0 1rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem; align-items: start; max-width: none; }
+    .contact .lead { color: var(--muted); margin: 0 0 1rem; max-width: 22rem; }
+    .contact form { max-width: 26rem; }
+
+    .site-footer { border-top: 1px solid var(--line); padding: 1.25rem 0; color: var(--muted); font-size: .9rem; }
+    .site-footer .wrap { padding-inline: 2.5rem; }
+
+    @media (max-width: 52rem) {
+      .wrap, .site-header .wrap, .site-footer .wrap { padding-inline: 1.25rem; }
+      .hero { grid-template-columns: 1fr; padding-top: 2.5rem; }
+      .price-grid { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#top">نسمة للتبريد</a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">القائمة</button>
-    <nav id="site-nav" class="site-nav">
-      <a href="#features">لماذا نحن</a>
-      <a href="#pricing">الأسعار</a>
-      <a href="#contact">احجز زيارة</a>
-    </nav>
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;">
+      <a class="brand" href="#top">نسمة للتبريد</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">القائمة</button>
+      <nav id="site-nav" class="site-nav">
+        <a href="#features">لماذا نحن</a>
+        <a href="#pricing">الأسعار</a>
+        <a href="#contact">احجز زيارة</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="top">
+  <main id="top" class="wrap">
     <section class="hero">
-      <h1>صيانة تكييفك في نفس اليوم، وسعر معروف قبل ما نبدأ</h1>
-      <p>فنيون لصيانة وتركيب التكييفات في القاهرة والجيزة. الفحص 150 جنيهًا تُخصم من قيمة الإصلاح، وضمان 90 يومًا على كل شغل نقوم به.</p>
-      <div class="hero-actions">
-        <a class="button" href="#contact">احجز زيارة اليوم</a>
-        <span class="hero-note">مواعيد من 9 صباحًا إلى 9 مساءً، طوال الأسبوع</span>
+      <div class="hero-copy">
+        <h1>صيانة تكييفك في نفس اليوم، وسعر معروف قبل ما نبدأ</h1>
+        <p>فنيون لصيانة وتركيب التكييفات في القاهرة والجيزة. الفحص 150 جنيهًا تُخصم من قيمة الإصلاح، وضمان 90 يومًا على كل شغل نقوم به.</p>
+        <div class="hero-actions">
+          <a class="button" href="#contact">احجز زيارة اليوم</a>
+          <span class="hero-note">مواعيد من 9 صباحًا إلى 9 مساءً، طوال الأسبوع</span>
+        </div>
       </div>
+      <aside class="hero-card">
+        <div class="eyebrow">صيانة دورية شاملة</div>
+        <div class="price">350 <span>جنيهًا</span></div>
+        <ul>
+          <li>تنظيف الفلاتر والوحدة الخارجية</li>
+          <li>شحن فريون وقياس الضغط</li>
+          <li>فحص الكهرباء والأسلاك</li>
+          <li>ضمان 90 يومًا</li>
+        </ul>
+        <a class="button" href="#contact">احجز صيانة دورية</a>
+      </aside>
     </section>
 
     <div class="strip">
@@ -66,25 +111,32 @@
     </section>
 
     <section id="pricing" class="pricing">
-      <h2>الأسعار</h2>
-      <ul class="price-list">
+      <h2 class="section-title">الأسعار</h2>
+      <ul class="price-grid">
         <li>
-          <span class="what">صيانة دورية<span class="detail">تنظيف الفلاتر والوحدة الخارجية وشحن الفريون</span></span>
+          <span class="what">صيانة دورية</span>
+          <span class="detail">تنظيف الفلاتر والوحدة الخارجية، شحن فريون، وفحص الكهرباء.</span>
           <span class="amount">350 جنيهًا</span>
         </li>
         <li>
-          <span class="what">تركيب تكييف جديد<span class="detail">حتى 3 أمتار نحاس، شامل التثبيت والتجربة</span></span>
+          <span class="what">تركيب تكييف جديد</span>
+          <span class="detail">حتى 3 أمتار نحاس، شامل التثبيت والتجربة والتخلص من الكرتون.</span>
           <span class="amount">600 جنيهًا</span>
         </li>
         <li>
-          <span class="what">إصلاح عطل<span class="detail">لوحة تحكم، تسريب، أو كمبروسر — بعد الفحص</span></span>
+          <span class="what">إصلاح عطل</span>
+          <span class="detail">لوحة تحكم، تسريب، أو كمبروسر — التسعير بعد الفحص.</span>
           <span class="amount">من 250 جنيهًا</span>
         </li>
       </ul>
     </section>
 
     <section id="contact" class="contact">
-      <h2>احجز زيارة</h2>
+      <div>
+        <h2 class="section-title">احجز زيارة</h2>
+        <p class="lead">اكتب اسمك ورقمك والحي، وهنكلمك في نفس اليوم لتأكيد الموعد. الفحص 150 جنيهًا تُخصم من الإصلاح.</p>
+        <p class="lead">مواعيد العمل: من 9 صباحًا إلى 9 مساءً، طوال أيام الأسبوع.</p>
+      </div>
       <form id="contact-form" novalidate>
         <label for="name">الاسم</label>
         <input id="name" name="name" type="text" autocomplete="name" required>
@@ -99,7 +151,9 @@
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 نسمة للتبريد — صفحة تجريبية أعدّها أحمد مصطفى عبدالغني بمحتوى توضيحي، وليست لعميل حقيقي.</p>
+    <div class="wrap">
+      <p>© 2026 نسمة للتبريد — صفحة تجريبية أعدّها أحمد مصطفى عبدالغني بمحتوى توضيحي، وليست لعميل حقيقي.</p>
+    </div>
   </footer>
   <script>
     const toggle = document.querySelector('.menu-toggle');
